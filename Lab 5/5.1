@@ -1,0 +1,8 @@
+SELECT
+    employee_id AS 'Manager ID',
+    last_name AS 'Manager Last Name',
+    first_name AS 'Manager First Name',
+    position AS 'Manager Title',
+    employment_date AS 'Manager Hire Date'
+FROM employee AS Managers
+WHERE position IN ('CEO', 'Manager');
