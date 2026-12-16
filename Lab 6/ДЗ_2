@@ -1,4 +1,5 @@
-SELECT LPAD(t.m, 2, '0') AS 'Month',
+SELECT 
+       LPAD(t.m, 2, '0') AS 'Month',
        ROUND(SUM(t.revenue), 2) AS 'Total revenue',
        CONCAT('Quater ', t.q, ' - ', t.y) AS 'Sales Period'
 FROM (
