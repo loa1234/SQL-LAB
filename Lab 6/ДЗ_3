@@ -1,0 +1,18 @@
+-- 1) товари з доходом понад 50000
+SELECT p.product_id, p.product_name, ROUND(SUM(o.quantity * p.price), 2) AS 'Revenue'
+FROM orders o
+JOIN product p ON p.product_id = o.product_id
+GROUP BY p.product_id, p.product_name
+HAVING SUM(o.quantity * p.price) > 50000
+ORDER BY `Revenue` DESC;
+
+-- 2) ТОП-10 покупців за доходом
+SELECT c.customer_id, c.last_name, c.first_name,
+       ROUND(SUM(o.quantity * p.price), 2) AS 'Revenue'
+FROM customer c
+JOIN invoice i ON i.customer_id = c.customer_id
+JOIN orders o  ON o.invoice_id = i.invoice_id
+JOIN product p ON p.product_id = o.product_id
+GROUP BY c.customer_id, c.last_name, c.first_name
+ORDER BY `Revenue` DESC
+LIMIT 10;
