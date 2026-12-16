@@ -1,0 +1,20 @@
+-- 1)
+SELECT
+'Count of All employees' AS 'Bonus eligible',
+COUNT(*) AS 'Count of employees'
+FROM employee
+UNION
+SELECT
+'Count of employees who received bonus' AS 'Bonus eligible',
+COUNT(*) AS 'Count ofSELECT
+ employees'
+FROM employee
+WHERE bonus IS NOT NULL;
+
+-- 2)
+SELECT
+MIN(rate) AS 'Lowest salary',
+MAX(rate) AS 'Highest salary',
+FORMAT(AVG(bonus), 2) AS 'Average Bonus by Employee',
+FORMAT(SUM(COALESCE(bonus, 0)) / COUNT(*), 2) AS 'Average Bonus by Company'
+FROM employee;
