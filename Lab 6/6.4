@@ -1,0 +1,32 @@
+-- 1)
+SELECT
+COUNT(*) AS 'Count of Offices',
+FROM department;
+
+-- 2)
+SELECT
+COUNT(DISTINCT city) AS 'Count of representative offices of cities'
+FROM department;
+
+-- 3)
+SELECT
+position AS 'Position',
+COUNT(*) AS 'Count Employee by Position'
+FROM employee
+GROUP BY position;
+
+-- 4) 
+SELECT
+department_id AS 'Department id',
+COUNT(*) AS 'Count of employees by Department'
+FROM employee
+GROUP BY department_id;
+
+-- 5)
+SELECT
+department_id AS 'Department id',
+position AS 'Position',
+COUNT(*) AS 'Count of employees by Position for each Department'
+FROM employee
+GROUP BY department_id, position
+ORDER BY COUNT(*) DESC;
