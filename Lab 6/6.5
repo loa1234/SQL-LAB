@@ -1,0 +1,36 @@
+-- 1)
+SELECT
+department_id,
+position,
+COUNT(*) AS 'Count Employee'
+FROM employee
+GROUP BY department_id, position
+HAVING COUNT(*) > 1;
+
+-- 2)
+SELECT
+d.department_name, e.position,
+COUNT(*) AS 'Count Employee by Position'
+FROM employee e
+JOIN department d
+ON e.department_id = d.department_id
+WHERE UPPER(d.city) IN ('LVIV', 'ЛЬВІВ')
+GROUP BY e.position, d.department_id, d.department_name
+HAVING COUNT(*) = 1
+ORDER BY d.department_name;
+
+-- 3)
+SELECT
+d.department_name,
+e.last_name,
+e.first_name,
+e.position,
+COUNT(i.invoice_id) AS 'Employee by Sales'
+FROM department d
+JOIN employee e
+ON d.department_id = e.department_id
+JOIN invoice i
+ON e.employee_id = i.employee_id
+GROUP BY i.employee_id, d.department_name, e.last_name, e.first_name, e.position
+HAVING COUNT(i.invoice_id) > 10
+ORDER BY COUNT(i.invoice_id) DESC;
