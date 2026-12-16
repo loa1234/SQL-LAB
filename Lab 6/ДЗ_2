@@ -1,0 +1,14 @@
+SELECT LPAD(t.m, 2, '0') AS 'Month',
+       ROUND(SUM(t.revenue), 2) AS 'Total revenue',
+       CONCAT('Quater ', t.q, ' - ', t.y) AS 'Sales Period'
+FROM (
+    SELECT YEAR(i.transaction_moment)    AS y,
+           MONTH(i.transaction_moment)   AS m,
+           QUARTER(i.transaction_moment) AS q,
+           o.quantity * p.price          AS revenue
+    FROM invoice i
+    JOIN orders o  ON o.invoice_id = i.invoice_id
+    JOIN product p ON p.product_id = o.product_id
+) t
+GROUP BY t.y, t.m, t.q
+ORDER BY t.y, t.m;
