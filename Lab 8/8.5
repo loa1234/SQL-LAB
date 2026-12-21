@@ -1,0 +1,12 @@
+-- підвищити ставку продавців відділу 7 на 10 %
+SELECT employee_id, last_name, rate
+FROM employee
+WHERE department_id = 7 AND position = 'Seller';  -- до
+
+UPDATE employee
+SET rate = rate * 1.1
+WHERE department_id = 7 AND position = 'Seller';
+
+SELECT employee_id, last_name, rate
+FROM employee
+WHERE department_id = 7 AND position = 'Seller';  -- після
