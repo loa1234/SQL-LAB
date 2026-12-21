@@ -1,0 +1,14 @@
+-- видалити працівників відділу Venus і сам відділ
+-- ERROR 1451, бо менеджер 51 має підлеглих
+DELETE FROM employee
+WHERE department_id IN (SELECT department_id FROM department
+                        WHERE department_name = 'Venus');
+
+-- спершу підлеглі, потім решта, потім відділ
+DELETE FROM employee WHERE manager_id = 51;
+DELETE FROM employee
+WHERE department_id IN (SELECT department_id FROM department
+                        WHERE department_name = 'Venus');
+DELETE FROM department WHERE department_id = 7;
+
+ROLLBACK;
