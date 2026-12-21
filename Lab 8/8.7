@@ -1,0 +1,12 @@
+-- видалити помилковий рахунок
+-- ERROR 1451
+DELETE FROM invoice WHERE invoice_id = 20261216101500;
+
+-- спершу orders, потім invoice
+DELETE FROM orders  WHERE invoice_id = 20261216101500;
+DELETE FROM invoice WHERE invoice_id = 20261216101500;
+
+SELECT (SELECT COUNT(*) FROM invoice
+        WHERE invoice_id = 20261216101500) AS invoice_rows,
+       (SELECT COUNT(*) FROM orders
+        WHERE invoice_id = 20261216101500) AS order_rows;
