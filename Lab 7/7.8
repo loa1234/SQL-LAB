@@ -1,0 +1,7 @@
+-- найдорожчий товар у кожній категорії
+SELECT p.category, p.product_name, p.price
+FROM product p
+WHERE p.price = (SELECT MAX(x.price)
+                 FROM product x
+                 WHERE x.category = p.category)
+ORDER BY p.price DESC;
